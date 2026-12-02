@@ -10,6 +10,9 @@ vim.lsp.config["cpp_lsp"] = {
 		"configure.ac",
 		".git",
 	},
+	init_options = {
+		fallbackFlags = { "-std=c++26" },
+	},
 }
 
 vim.lsp.enable("cpp_lsp")
