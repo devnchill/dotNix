@@ -10,6 +10,7 @@ workspace "coding"
 workspace "fun"
 workspace "chat"
 workspace "stream"
+workspace "music"
 
 window-rule{
 	open-on-workspace "study"
@@ -33,6 +34,11 @@ window-rule{
 window-rule{
   match app-id="vesktop" 
   open-on-workspace "chat"
+}
+
+window-rule{
+  match app-id="Metrolist" 
+  open-on-workspace "music"
 }
 
 window-rule{
@@ -145,6 +151,7 @@ binds {
 
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Alt+Shift+D {spawn "vesktop";}
+    Alt+Shift+M {spawn "metrolist";}
     Alt+Shift+Z { spawn "brave" "--window-name=coding" "--profile-directory=Default"; }
     Alt+Shift+C { spawn "brave" "--window-name=study" "--profile-directory=Profile 2"; }
     Alt+Shift+B { spawn "brave" "--window-name=fun" "--profile-directory=Profile 3"; }

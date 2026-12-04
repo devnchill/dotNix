@@ -8,10 +8,12 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
+
+    metrolist.url = "github:MetrolistGroup/Metrolist";
   };
 
   outputs =
-    {
+    inputs@{
       nixpkgs,
       home-manager,
       pre-commit-hooks,
@@ -47,6 +49,7 @@
     in
     {
       nixosConfigurations.kalki = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
         modules = [
           { nixpkgs.overlays = overlays; }
 
