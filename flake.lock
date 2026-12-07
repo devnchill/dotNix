@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442876,
-        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -41,11 +41,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796503720,
-        "narHash": "sha256-L13v6Pn2PwiDi4SK51/Be+AQiesO0UNi4yBXCU3SV0Y=",
+        "lastModified": 1796601890,
+        "narHash": "sha256-BIYjr1VpQZWoQ4zneI36KzDtfvdmtxiyyD4/OT9RdWk=",
         "owner": "MetrolistGroup",
         "repo": "Metrolist",
-        "rev": "e0e1bb2a57d6299ea1c5c5ca9f357ce650ce36fa",
+        "rev": "61d2f4cc53af13081795f19f0aff2d31da8a7096",
         "type": "github"
       },
       "original": {
