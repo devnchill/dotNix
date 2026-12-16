@@ -21,6 +21,7 @@
     fzf
     gh
     git-lfs
+    grim
     jq
     kitty
     lsof
@@ -34,7 +35,9 @@
     qbittorrent
     ripgrep
     rofi
+    satty
     sddm-astronaut
+    slurp
     swaylock
     swaynotificationcenter
     tor-browser
