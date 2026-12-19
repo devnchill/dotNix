@@ -313,6 +313,9 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    Shift+Print hotkey-overlay-title="Screenshot region and edit" { spawn-sh "$HOME/.config/niri/scripts/screenshotEditor.sh region"; }
+    Ctrl+Shift+Print hotkey-overlay-title="Screenshot screen and edit" { spawn-sh "$HOME/.config/niri/scripts/screenshotEditor.sh screen"; }
+    Alt+Shift+Print hotkey-overlay-title="Screenshot window and edit" { spawn-sh "$HOME/.config/niri/scripts/screenshotEditor.sh window"; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
