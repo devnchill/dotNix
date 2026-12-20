@@ -41,11 +41,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797708395,
-        "narHash": "sha256-67s6WhlbTMlIlUJtQxqNUjur1PGGbEPfDKjomUnxynU=",
+        "lastModified": 1797802887,
+        "narHash": "sha256-YGXc1GMheFbp62kFtn/UhDNfsFtH0rM7rJUSaORVrcg=",
         "owner": "MetrolistGroup",
         "repo": "Metrolist",
-        "rev": "e30e8da765715f746dbe9710d81bbb345a2ee782",
+        "rev": "f8f32144833233f45fd9707051ba032b179e6351",
         "type": "github"
       },
       "original": {
