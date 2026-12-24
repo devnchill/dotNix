@@ -40,6 +40,14 @@ lz.load({
 				bg = "#fb4934",
 				bold = true,
 			})
+
+			-- MACRO
+			vim.api.nvim_set_hl(0, "MiniStatuslineMacro", {
+				fg = colors.bg0,
+				bg = colors.red,
+				bold = true,
+			})
+
 			-- GIT
 			vim.api.nvim_set_hl(0, "MiniStatuslineGit", {
 				fg = colors.aqua,
@@ -93,6 +101,20 @@ lz.load({
 
 			local MiniStatusline = require("mini.statusline")
 
+			local function macro_component()
+				local recording = vim.fn.reg_recording()
+				if recording ~= "" then
+					return "● REC @" .. recording
+				end
+
+				local executing = vim.fn.reg_executing()
+				if executing ~= "" then
+					return "▶ @" .. executing
+				end
+
+				return ""
+			end
+
 			local function diagnostics_component()
 				local diagnostics = vim.diagnostic.count(0)
 
@@ -138,6 +160,8 @@ lz.load({
 							trunc_width = 120,
 						})
 
+						local macro = macro_component()
+
 						local git = MiniStatusline.section_git({
 							trunc_width = 75,
 						})
@@ -172,19 +196,27 @@ lz.load({
 								hl = mode_hl,
 								strings = { mode },
 							},
-
-							-- GIT
-							{
-								hl = "MiniStatuslineGit",
-								strings = { git },
-							},
-
-							-- DIFF
-							{
-								hl = "MiniStatuslineDiff",
-								strings = { diff },
-							},
 						}
+
+						-- MACRO
+						if macro ~= "" then
+							table.insert(groups, {
+								hl = "MiniStatuslineMacro",
+								strings = { macro },
+							})
+						end
+
+						-- GIT
+						table.insert(groups, {
+							hl = "MiniStatuslineGit",
+							strings = { git },
+						})
+
+						-- DIFF
+						table.insert(groups, {
+							hl = "MiniStatuslineDiff",
+							strings = { diff },
+						})
 
 						-- DIAGNOSTICS
 						if diagnostics ~= "" then
@@ -227,6 +259,24 @@ lz.load({
 						return MiniStatusline.combine_groups(groups)
 					end,
 				},
+			})
+
+			local macro_augroup = vim.api.nvim_create_augroup("MiniStatuslineMacro", { clear = true })
+
+			vim.api.nvim_create_autocmd("RecordingEnter", {
+				group = macro_augroup,
+				callback = function()
+					vim.cmd.redrawstatus()
+				end,
+			})
+
+			vim.api.nvim_create_autocmd("RecordingLeave", {
+				group = macro_augroup,
+				callback = function()
+					vim.schedule(function()
+						vim.cmd.redrawstatus()
+					end)
+				end,
 			})
 		end,
 	},
