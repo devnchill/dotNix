@@ -1,3 +1,4 @@
+{ users, ... }:
 {
   imports = [
     ../../modules/nixos
@@ -7,7 +8,7 @@
     services = {
       docker = {
         enable = true;
-        users = [ "viena" ];
+        inherit users;
       };
       postgres.enable = true;
       sddm.enable = true;

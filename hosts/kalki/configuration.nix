@@ -1,4 +1,5 @@
-_: {
+{ hostname, ... }:
+{
   imports = [
     ./users
     ./hardware-configuration.nix
@@ -15,7 +16,7 @@ _: {
     };
   };
 
-  networking.hostName = "kalki";
+  networking.hostName = hostname;
 
   time.timeZone = "Asia/Kolkata";
 

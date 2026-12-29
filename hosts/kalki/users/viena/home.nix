@@ -1,7 +1,9 @@
-{ sharedConfig, pkgs, ... }:
-let
-  username = "viena";
-in
+{
+  sharedConfig,
+  pkgs,
+  username,
+  ...
+}:
 {
   imports = [
     ../../../../modules/home

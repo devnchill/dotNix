@@ -20,23 +20,43 @@
       ...
     }:
     let
+      inherit (nixpkgs) lib;
       system = "x86_64-linux";
       overlays = [ (import ./overlay) ];
       pkgs = import nixpkgs { inherit system overlays; };
 
-      sharedConfig = ./config;
-
-      hmConfig = {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          backupFileExtension = "backup";
-          users.viena = ./hosts/kalki/users/viena/home.nix;
-          extraSpecialArgs = {
-            inherit sharedConfig;
+      mkHost =
+        {
+          hostname,
+          users,
+        }:
+        lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit inputs hostname users;
           };
+          modules = [
+            { nixpkgs.overlays = overlays; }
+
+            ./hosts/${hostname}/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+                extraSpecialArgs = {
+                  inherit inputs hostname;
+                  sharedConfig = ./config;
+                };
+                users = lib.genAttrs users (username: {
+                  imports = [ ./hosts/${hostname}/users/${username}/home.nix ];
+                  _module.args.username = username;
+                });
+              };
+            }
+          ];
         };
-      };
 
       preCommitCheck = pre-commit-hooks.lib.${system}.run {
         src = ./.;
@@ -48,15 +68,11 @@
       };
     in
     {
-      nixosConfigurations.kalki = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          { nixpkgs.overlays = overlays; }
-
-          ./hosts/kalki/configuration.nix
-          home-manager.nixosModules.home-manager
-          hmConfig
-        ];
+      nixosConfigurations = {
+        kalki = mkHost {
+          hostname = "kalki";
+          users = [ "viena" ];
+        };
       };
 
       checks.${system}.pre-commit-check = preCommitCheck;
