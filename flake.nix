@@ -73,6 +73,11 @@
           hostname = "kalki";
           users = [ "viena" ];
         };
+
+        ring0 = mkHost {
+          hostname = "ring0";
+          users = [ "kr0n" ];
+        };
       };
 
       checks.${system}.pre-commit-check = preCommitCheck;

@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.default
     ffmpeg-full
+    google-chrome
     libreoffice
     davinci-resolve
     awww
