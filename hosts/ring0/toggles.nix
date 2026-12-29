@@ -1,15 +1,10 @@
-{ users, ... }:
-{
+_: {
   imports = [
     ../../modules/nixos
   ];
 
   dotnix = {
     services = {
-      docker = {
-        enable = true;
-        inherit users;
-      };
       sddm.enable = true;
     };
     programs = {

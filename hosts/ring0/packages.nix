@@ -6,33 +6,43 @@
     bibata-cursors
     bruno
     btop
+    burpsuite
     cliphist
-    cloc
     curl
     delta
     fastfetch
     fd
+    ffuf
     file
     fzf
     gh
     git-lfs
+    hashcat
+    httpx
     jq
     kitty
     lsof
     ncdu
+    nmap
+    nuclei
     opencode
+    openssl
     pavucontrol
+    python3
+    python3Packages.requests
     ripgrep
     rofi
+    sddm-astronaut
+    socat
+    sqlmap
+    subfinder
+    tshark
     unzip
     wget
     wl-clipboard
-    xwayland-satellite
     zathura
     (brave.override {
-      commandLineArgs = [
-        "--enable-features=TouchpadOverscrollHistoryNavigation --ozone-platform=wayland %U"
-      ];
+      commandLineArgs = "--ozone-platform=wayland";
     })
   ];
 }
