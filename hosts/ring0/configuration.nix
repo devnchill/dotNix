@@ -1,6 +1,7 @@
 { hostname, ... }:
 {
   imports = [
+    ./vm.nix
     ./users
     ./packages.nix
     ./programs.nix
