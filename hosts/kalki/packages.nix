@@ -42,6 +42,7 @@
     tor-browser
     unzip
     vesktop
+    virt-viewer
     wget
     wl-clipboard
     xwayland-satellite

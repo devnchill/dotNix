@@ -18,11 +18,12 @@ _: {
           guest.port = 22;
         }
       ];
-      qemu.options = [
-        "-audiodev pipewire,id=audio0"
-        "-device ich9-intel-hda"
-        "-device hda-duplex,audiodev=audio0"
-      ];
+      qemu = {
+        options = [
+          "-device virtio-vga-gl"
+          "-display spice-app,gl=on"
+        ];
+      };
     };
   };
 }
