@@ -25,7 +25,7 @@
     ncdu
     nmap
     nuclei
-    opencode
+    openvpn
     openssl
     pavucontrol
     python3
