@@ -1,9 +1,13 @@
 _: {
   virtualisation.vmVariant = {
-    services.openssh = {
-      enable = true;
-      openFirewall = true;
-      settings.PermitRootLogin = "no";
+    services = {
+      openssh = {
+        enable = true;
+        openFirewall = true;
+        settings.PermitRootLogin = "no";
+      };
+      qemuGuest.enable = true;
+      spice-vdagentd.enable = true;
     };
 
     virtualisation = {

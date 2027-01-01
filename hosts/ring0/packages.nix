@@ -40,6 +40,7 @@
     unzip
     wget
     wl-clipboard
+    xwayland-satellite
     zathura
     (brave.override {
       commandLineArgs = "--ozone-platform=wayland";
