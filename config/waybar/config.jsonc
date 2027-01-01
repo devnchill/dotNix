@@ -6,7 +6,11 @@
     "margin": 0,
     "modules-left": ["niri/workspaces"],
 	"modules-center": [], 
-    "modules-right": ["clock","pulseaudio", "backlight", "network","bluetooth", "cpu", "memory", "temperature", "battery", "disk", "tray"],
+    "modules-right": [
+        "clock", "pulseaudio", "backlight", "network", "bluetooth", "cpu",
+        "memory", "temperature", "battery", "disk", "tray",
+        "custom/poweroff", "custom/hibernate", "custom/reboot"
+    ],
 
     "clock": {
         "format": "󰥔 {:%H:%M}",
@@ -75,7 +79,7 @@
         "format-disconnected": "󰖪 Disconnected",
         "format-alt": "{ifname}: {ipaddr}/{cidr}",
         "tooltip-format": "{ifname}: {ipaddr}",
-        "on-click": "/run/current-system/sw/bin/kitty -e /run/current-system/sw/bin/nmtui"
+        "on-click-right": "/run/current-system/sw/bin/kitty -e /run/current-system/sw/bin/nmtui"
     },
 
 	"bluetooth":{
@@ -120,5 +124,23 @@
     "tray": {
         "icon-size": 18,
         "spacing": 5
+    },
+
+    "custom/poweroff": {
+        "format": "󰐥",
+        "tooltip-format": "Power off",
+        "on-click": "systemctl poweroff"
+    },
+
+    "custom/hibernate": {
+        "format": "󰒲",
+        "tooltip-format": "Hibernate",
+        "on-click": "systemctl hibernate"
+    },
+
+    "custom/reboot": {
+        "format": "󰜉",
+        "tooltip-format": "Reboot",
+        "on-click": "systemctl reboot"
     }
 }
